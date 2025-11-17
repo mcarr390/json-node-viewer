@@ -64,9 +64,8 @@ static bool Splitter(bool split_vertically, float thickness, float* size1, float
     return SplitterBehavior(bb, id, split_vertically ? ImGuiAxis_X : ImGuiAxis_Y, size1, size2, min_size1, min_size2, 0.0f);
 }
 
-#include "simdjson.h"
 #include <iostream>
-
+#include <string_view>
 
 
 app::app() {
@@ -75,6 +74,10 @@ app::app() {
     config.SettingsFile = "Simple.json";
     m_Context = ed::CreateEditor(&config);
 
+}
+
+std::vector<resource>& app::CreateResources()
+{
     using namespace simdjson;
 
     ondemand::parser parser;
@@ -84,26 +87,15 @@ app::app() {
     // Top-level is an object: { "Resources": [...] }
     ondemand::array resourcesArray = doc["Resources"];
 
-    std::vector<resource> resourceVec;
+    for (ondemand::object res : resourcesArray)
+    {
 
-    for (ondemand::object res : resourcesArray) {
+        ondemand::object &jsonItem = res;
 
-        resource r;
-        
-        r.name                     = res["name"].get_string().value();
-        r.category                 = res["category"].get_string().value();
-        r.type                     = res["type"].get_string().value();
-        int64_t basevalue          = res["basevalue"].get_int64();
-        int64_t weight             = res["weight"].get_int64();
-        int64_t decayrate          = res["decayrate"].get_int64();
-        //ondemand::array consumes   = res["consumes"].get_array();
-
-        
-        std::cout << "parsed name: " << r.name << "\n";
+        resource r(jsonItem);
 
         resources.push_back(r);
 
-        
         // "consumes" is an object; you can inspect it if you want:
         // ondemand::object consumes = res["consumes"].get_object();
 
@@ -112,10 +104,8 @@ app::app() {
         //     std::string_view s = s.une
         // }
     }
-
+    return resources;
 }
-
-
 
 app::~app(){
     std::cout<< "App destroyed" << std::endl;
@@ -138,12 +128,24 @@ void app::SetFont(ImGuiIO* io){
 void app::Run(){
 
     auto& io = ImGui::GetIO();
-    DisplayResourceNodes(io);
+    DisplayResourceNodes(io, resources);
     //BasicInteractionNodes(io);
 
 }
 
-void app::DisplayResourceNodes(ImGuiIO &io)
+void DisplayNodeProperties(resource r){
+
+    for (const auto& [key, value] : r.properties) {
+
+        ImGui::Text(key.c_str());
+        ImGui::SameLine();
+        ImGui::Text(value.c_str());
+
+    }
+    
+}
+
+void app::DisplayResourceNodes(ImGuiIO &io, std::vector<resource> resources)
 {
 
     ImGui::Text("FPS: %.2f (%.2gms)", io.Framerate, io.Framerate ? 1000.0f / io.Framerate : 0.0f);
@@ -161,7 +163,7 @@ void app::DisplayResourceNodes(ImGuiIO &io)
     // 1) Commit known data to editor
     //
     for(const auto& r : resources){
-        std::cout << r.name << "\n";
+        //std::cout << r.properties[0] << "\n";
     
         /* code */
         // Submit Node A
@@ -176,7 +178,10 @@ void app::DisplayResourceNodes(ImGuiIO &io)
             
         ed::BeginNode(nodeA_Id);
         
-        ImGui::Text(r.name.c_str());
+        DisplayNodeProperties(r);
+        
+
+        //ImGui::Separator();
         ed::BeginPin(nodeA_InputPinId, ed::PinKind::Input);
         ImGui::Text("-> In");
         ed::EndPin();

@@ -1,5 +1,7 @@
 #include "imgui.h"
 #include "imgui_node_editor.h"
+#include "resource.hpp"
+
 #include <string_view>
 #include <vector>
 struct ImGuiIO;           // forward declaration (ok for ptr/ref)
@@ -11,21 +13,15 @@ struct LinkInfo
         ed::PinId  OutputId;
     };
 
-struct resource
-{
-    std::string name;
-    std::string category;
-    std::string type;
-    std::int64_t basevalue;
-    std::int64_t weight;
-    std::int64_t decayrate;
 
-};
 class app{
 
 public:
     app();
     ~app();
+
+    std::vector<resource>& CreateResources();
+    void DisplayResourceNodes(ImGuiIO &io, std::vector<resource> resources);
 
     void Init();
     void SetStyle();

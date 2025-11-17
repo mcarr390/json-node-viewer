@@ -112,36 +112,92 @@ void DrawMainDockSpace()
     ImGui::End();
 }
 
-void DrawLeftPanel()
+void DrawDocumentPanel(std::vector<resource> resources)
 {
-    ImGui::Begin("File Explorer");
+    ImGui::Begin("Document");
 
-    // static ImGuiInputTextFlags flags = ImGuiInputTextFlags_AllowTabInput;
+    static ImGuiInputTextFlags flags = ImGuiInputTextFlags_AllowTabInput;
 
-    // static char text[1024 * 16] =
-    //             "/*\n"
-    //             " The Pentium F00F bug, shorthand for F0 0F C7 C8,\n"
-    //             " the hexadecimal encoding of one offending instruction,\n"
-    //             " more formally, the invalid operand with locked CMPXCHG8B\n"
-    //             " instruction bug, is a design flaw in the majority of\n"
-    //             " Intel Pentium, Pentium MMX, and Pentium OverDrive\n"
-    //             " processors (all in the P5 microarchitecture).\n"
-    //             "*/\n\n"
-    //             "label:\n"
-    //             "\tlock cmpxchg8b eax\n";
+// (1) Using SetNextItemAllowOverlap()
+    // (2) Using the Selectable() override that takes "bool* p_selected" parameter, the bool value is toggled automatically.
+    static bool selected[3] = { false, false, false };
+    ImGui::SetNextItemAllowOverlap(); ImGui::Selectable("main.c", &selected[0]); ImGui::SameLine(); ImGui::SmallButton("Link 1");
+    ImGui::SetNextItemAllowOverlap(); ImGui::Selectable("Hello.cpp", &selected[1]); ImGui::SameLine(); ImGui::SmallButton("Link 2");
+    ImGui::SetNextItemAllowOverlap(); ImGui::Selectable("Hello.h", &selected[2]); ImGui::SameLine(); ImGui::SmallButton("Link 3");
+    static char text[1024 * 16] =
+                "/*\n"
+                " The Pentium F00F bug, shorthand for F0 0F C7 C8,\n"
+                " the hexadecimal encoding of one offending instruction,\n"
+                " more formally, the invalid operand with locked CMPXCHG8B\n"
+                " instruction bug, is a design flaw in the majority of\n"
+                " Intel Pentium, Pentium MMX, and Pentium OverDrive\n"
+                " processors (all in the P5 microarchitecture).\n"
+                "*/\n\n"
+                "label:\n"
+                "\tlock cmpxchg8b eax\n";
 
+    for (size_t i = 0; i < resources.size() - 1; i++)
+    {
+        /* code */
+        //ImGui::Text(resources[i].rawJsonString.c_str());
+        // "    "name": "
+        //std::cout << "size is " << resources[0].properties.at("name") << "\n";
+        ImGui::TextColored(ImVec4(0.0f, 0.4f, 0.8f, 1.0f), "{");
+        //ImGui::TextColored(ImVec4(1.0f, 1.0f, 0.0f, 1.0f), "Yellow");
+        //ImGui::Text("{");
+
+        // dark orange ImVec4(1.0f, 0.5f, 0.2f, 1.0f)
+        // light orange ImVec4(1.0f, 0.7f, 0.45f, 1.0f)
+
+        // light blue ImVec4(0.45f, 0.82f, 1.0f, 1.0f)
+        // dark blue ImVec4(0.0f, 0.4f, 0.8f, 1.0f)
+
+        for(const auto& prop : resources[i].properties)
+        {
+
+            // key
+            ImGui::TextColored(ImVec4(0.45f, 0.82f, 1.0f, 1.0f),"   %s", prop.first.c_str()); 
+            ImGui::SameLine();
+            ImGui::Text(":");
+            ImGui::SameLine();
+            // value
+            ImGui::TextColored(ImVec4(1.0f, 0.7f, 0.45f, 1.0f),"%s", prop.second.c_str()); 
+
+
+        }
+        ImGui::TextColored(ImVec4(0.0f, 0.4f, 0.8f, 1.0f), "},");
+
+
+        // ImGui::SameLine();
+
+        // // editable value
+        // ImGui::PushID(i);                   // unique ID per resource
+        // ImGui::SetNextItemWidth(150.0f);    // so it doesn't eat the whole line
+        // ImGui::SmallButton("Name");  // from imgui_stdlib.h
+        // ImGui::PopID();
+
+        // // trailing comma
+        // //ImGui::SameLine();
+        // //ImGui::Text("\"name\":");
+
+        // ImGui::Text(",");
+    }
+
+    
+
+    
     // ImGui::InputTextMultiline("##source",
-    //      text,
-    //       IM_ARRAYSIZE(text),
+    //      resources[0].rawJsonString.c_str(),
+    //       IM_ARRAYSIZE(resources[0].rawJsonString.c_str()),
     //        ImVec2(-FLT_MIN, ImGui::GetTextLineHeight() * 16),
     //         flags);
     ImGui::End();
 }
 
-void DrawBottomPanel()
+void DrawLogPanel()
 {
     ImGui::Begin("Log");
-    // ...
+    ImGui::TextWrapped("decayrate: 1 weight: 1 type: craftable basevalue: 1 category: Crafting Materials name: Leather Grip consumes: { Wood: 1 } take a look at the consumes. This is an object of its own. So when I am iterating over the jsons properties I need to treat this property differently. Is there any methods I can use to check and see that this particular value is an object and not a simple string and handle it differently?");
     ImGui::End();
 }
 
@@ -218,6 +274,7 @@ int main(int, char **)
 
     myApp.SetFont(&io);
     myApp.SetStyle();
+    const auto& resources = myApp.CreateResources();
 
 
     FileExplorer file_explorer_window_obj;
@@ -231,9 +288,9 @@ int main(int, char **)
         //render(window_obj);
         //render_text_editor(text_editor_window_obj);
         DrawMainDockSpace();
-        DrawBottomPanel();
+        DrawLogPanel();
         DrawCenterPanel(myApp);
-        DrawLeftPanel();
+        DrawDocumentPanel(resources);
         //myApp.Run();
         ImGui::Render();
 
