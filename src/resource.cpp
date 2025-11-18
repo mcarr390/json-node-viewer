@@ -3,10 +3,6 @@
 
 resource::resource(ondemand::object& jsonItem){
 
-    //std::cout << jsonItem << "\n";
-
-    //rawJsonString = std::string{ jsonItem.raw_json().value() };
-
     for(ondemand::field f : jsonItem){
         auto k = f.unescaped_key().value();
         std::string key{k};

@@ -19,7 +19,7 @@ public:
     node_panel();
     ~node_panel();
 
-    void DrawPanel(std::vector<resource> resources);
+    void DrawPanel(std::vector<resource>& resources);
 
 private:
     ed::EditorContext*  m_Context = nullptr;   // keep one context

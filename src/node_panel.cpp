@@ -29,7 +29,7 @@ void DisplayNodeProperties(resource r){
     
 }
 
-void node_panel::DrawPanel(std::vector<resource> resources)
+void node_panel::DrawPanel(std::vector<resource>& resources)
 {
     ImGui::Begin("Node Editor");
 

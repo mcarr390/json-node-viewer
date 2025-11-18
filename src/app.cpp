@@ -66,17 +66,4 @@ void app::Run(){
 
     nodePanel.DrawPanel(resources);
     documentPanel.DrawPanel(resources);
-}
-
-
-
-
-
-
-
-
-
-    
-
-
-    
+}   
