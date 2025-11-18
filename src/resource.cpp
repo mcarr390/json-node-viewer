@@ -35,7 +35,12 @@ resource::resource(ondemand::object& jsonItem){
         std::string value{raw};
 
         std::cout << value << "\n";
-        properties.emplace(key, value);
+
+        std::pair<std::string, std::string> p;
+        
+        p.first = key;
+        p.second = value;
+        properties.push_back(p);
     }
 
 
