@@ -8,6 +8,7 @@
 #include "node_panel.hpp"
 #include "imgui_node_editor.h"
 #include "simdjson.h"
+#include <filesystem>
 
 #include <iostream>
 #include <string_view>
@@ -16,7 +17,7 @@
 
 app::app(ImGuiIO* io) {
 
-    SetFont(io);
+    //SetFont(io);
     SetStyle();
     
     CreateResources();
@@ -27,33 +28,61 @@ app::app(ImGuiIO* io) {
 
 void app::CreateResources()
 {
+    std::cout << "CWD = " << std::filesystem::current_path() << "\n";
+
     using namespace simdjson;
 
     ondemand::parser parser;
-    padded_string json = padded_string::load("resources_2.json");
+    //padded_string json = padded_string::load("data/complex_data.json");
+    padded_string json = padded_string::load("complex_data.json");
+
     ondemand::document doc = parser.iterate(json);
 
-    // Top-level is an object: { "Resources": [...] }
-    ondemand::array resourcesArray = doc["Resources"];
+    try {
+        // Get the root value once
+        ondemand::value root = doc.get_value();
 
-    for (ondemand::object res : resourcesArray)
-    {
+        // Ask for the type (this returns simdjson_result<json_type>)
+        auto type_result = root.type();
+        if (type_result.error()) {
+            std::cerr << "Failed to get JSON type: " << type_result.error() << "\n";
+            return;
+        }
 
-        ondemand::object &jsonItem = res;
+        ondemand::json_type type = type_result.value();
+        if (type == ondemand::json_type::object) {
+            std::cout << "Top-level = OBJECT\n";
+            ondemand::object obj = root.get_object();
+            resource r("", obj);
+            std::cout << "resources created" << std::endl;
 
-        resource r(jsonItem);
-
-        resources.push_back(r);
-
+        }
+        // else if (type == ondemand::json_type::array) {
+        //     std::cout << "Top-level = ARRAY\n";
+        //     ondemand::array arr = root.get_array();
+        //     ParseAsArray(arr);
+        // }
+        
+        else {
+            std::cout << "Top-level is primitive (string/number/bool/null) - not supported\n";
+        }
+    }
+    catch (const simdjson::simdjson_error& e) {
+        std::cerr << "simdjson exception in CreateResources: " << e.what() << "\n";
     }
 }
+
+
+
+
+
 
 void app::SetStyle(){
     CreateDarkStyle();
 }
 
 void app::SetFont(ImGuiIO* io){
-    ImFont* customFont = io->Fonts->AddFontFromFileTTF("../fonts/JetBrainsMono-Variable.ttf", 16.0f);
+    ImFont* customFont = io->Fonts->AddFontFromFileTTF("data/fonts/JetBrainsMono-Variable.ttf", 16.0f);
 
     if(customFont == nullptr){
         std::cerr << "Failed to load font!" << "\n";
@@ -64,6 +93,6 @@ void app::Run(){
 
     auto& io = ImGui::GetIO();
 
-    nodePanel.DrawPanel(resources);
-    documentPanel.DrawPanel(resources);
+    //nodePanel.DrawPanel(resources);
+    //documentPanel.DrawPanel(resources);
 }   

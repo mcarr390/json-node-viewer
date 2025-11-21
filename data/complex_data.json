@@ -1,0 +1,97 @@
+{
+  "stringExample": "Hello World",
+
+  "numberExamples": {
+    "integer": 42,
+    "float": 3.14159,
+    "negative": -18,
+    "scientific": 6.022e23
+  },
+
+  "booleanExamples": {
+    "isEnabled": true,
+    "isVisible": false
+  },
+
+  "nullExample": null,
+
+  "arrayExamples": {
+    "arrayOfStrings": ["apple", "banana", "cherry"],
+    "arrayOfNumbers": [1, 2, 3.5, 10],
+    "arrayOfBooleans": [true, false, true],
+    "arrayOfMixedTypes": ["string", 12, false, null],
+    "arrayOfObjects": [
+      { "name": "Iron Ore", "qty": 3 },
+      { "name": "Leather", "qty": 1 }
+    ],
+    "arrayOfArrays": [
+      [1, 2, 3],
+      ["a", "b", "c"],
+      [true, false]
+    ]
+  },
+
+  "objectExamples": {
+    "simpleObject": {
+      "key": "value",
+      "number": 10,
+      "flag": true
+    },
+    "nestedObject": {
+      "level1": {
+        "level2": {
+          "level3": {
+            "message": "deep value",
+            "count": 99,
+            "isCool": true
+          }
+        }
+      }
+    },
+    "objectWithArray": {
+      "id": 1001,
+      "tags": ["tool", "metal", "sharp"]
+    },
+    "objectMapLike": {
+      "Wood": 5,
+      "Stone": 20,
+      "Iron Ingot": 2
+    }
+  },
+
+  "complexNestedStructure": {
+    "npc": {
+      "name": "Blacksmith",
+      "inventory": [
+        {
+          "item": "Hammer",
+          "durability": 88,
+          "components": {
+            "Wood": 1,
+            "Iron": 3
+          }
+        },
+        {
+          "item": "Sword",
+          "durability": 100,
+          "enchants": null,
+          "stats": {
+            "damage": 15,
+            "weight": 3.2,
+            "isTwoHanded": false
+          }
+        }
+      ],
+      "position": {
+        "x": 12.5,
+        "y": 8.0,
+        "z": -3.2
+      },
+      "dialogueOptions": [
+        "Hello traveler!",
+        { "trade": ["Iron Ingot", "Coal"] },
+        [1, 2, 3]
+      ]
+    }
+  }
+}

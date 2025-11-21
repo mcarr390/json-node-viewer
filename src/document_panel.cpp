@@ -20,63 +20,60 @@ void document_panel::DrawPanel(std::vector<resource>& resources)
     ImGui::Begin("Document");
 
 
-    for (size_t i = 0; i < resources.size(); i++)
-    {
+    // for (size_t i = 0; i < resources.size(); i++)
+    // {
     
-        ImGui::TextColored(darkBlue, "{");
+    //     ImGui::TextColored(darkBlue, "{");
         
-        auto& resource = resources[i];
+    //     auto& resource = resources[i];
 
-        for (int x = 0; x < resources[i].properties.size(); x++)
-        {
-            bool propertyIsBeingModified = renameIndexR == i && renameIndexP == x;
-            bool propertyNotBeingModified = renameIndexR != i || renameIndexP != x;
+    //     for (int x = 0; x < resources[i].properties.size(); x++)
+    //     {
+    //         bool propertyIsBeingModified = renameIndexR == i && renameIndexP == x;
+    //         bool propertyNotBeingModified = renameIndexR != i || renameIndexP != x;
 
-            auto& property = resources[i].properties[x];
+    //         auto& property = resources[i].properties[x];
 
-            auto key = property.first.c_str();
+    //         auto key = property.first.c_str();
 
-            auto value = property.second.c_str();
+    //         auto value = property.second.c_str();
 
-            if(propertyNotBeingModified)
-            {
-                DrawPropertyKey(key);
-                DrawPropertyValue(value);
+    //         if(propertyNotBeingModified)
+    //         {
+    //             DrawPropertyKey(key);
+    //             DrawPropertyValue(value);
 
-                if(ImGui::IsItemClicked())
-                {
-                    StartModifying(i, x);
-                }
-            }
-            if (propertyIsBeingModified)
-            {
-                ImGui::TextColored(lightBlue,"   %s", key); 
-                ImGui::SameLine();
-                ImGui::Text(":");
-                ImGui::SameLine();
+    //             if(ImGui::IsItemClicked())
+    //             {
+    //                 StartModifying(i, x);
+    //             }
+    //         }
+    //         if (propertyIsBeingModified)
+    //         {
+    //             DrawPropertyKey(key);
                 
-                if (ImGui::InputText("##edit", editBuffer, IM_ARRAYSIZE(editBuffer),
-                             ImGuiInputTextFlags_EnterReturnsTrue))
-                {
-                    resources[i].properties[x].second = editBuffer;
-                    std::cout << "buffer:" << editBuffer << "\n";
-                    std::cout << "resources[i].properties[x].second:" << resources[i].properties[x].second << "\n";
+    //             if (ImGui::InputText("##edit", editBuffer, IM_ARRAYSIZE(editBuffer),
+    //                          ImGuiInputTextFlags_EnterReturnsTrue))
+    //             {
+    //                 resources[i].properties[x].second = editBuffer;
 
-                    StopModifying();
-                    memset(editBuffer, 0, sizeof(editBuffer));
-                }
+    //                 StopModifying();
+
+    //                 // reset editBuffer
+    //                 memset(editBuffer, 0, sizeof(editBuffer));
+    //             }
 
 
-                if(!ImGui::IsItemActive())
-                {
-                    //StopModifying();
-                }
+    //             if(!ImGui::IsItemActive())
+    //             {
+    //                 //StopModifying();
+    //             }
                 
-            }
+    //         }
             
-        }
-        ImGui::TextColored(darkBlue, "},");
-    }
+    //     }
+    //     ImGui::TextColored(darkBlue, "},");
+    // }
 
 
     ImGui::End();
@@ -106,5 +103,6 @@ void document_panel::DrawPropertyKey(const char *key)
     ImGui::TextColored(lightBlue, "   %s", key);
     ImGui::SameLine();
     ImGui::Text(":");
+    ImGui::SameLine();
 
 }

@@ -27,6 +27,8 @@ public:
 
 private:
     void DisplayResourceNodes(ImGuiIO &io);
+    void ParseAsArray(ondemand::array& resourcesArray);
+    void ParseAsObject(ondemand::object& resourcesArray);
 
     document_panel documentPanel;
     node_panel nodePanel;

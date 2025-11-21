@@ -17,17 +17,17 @@ node_panel::~node_panel()
     if (m_Context) { ed::DestroyEditor(m_Context); m_Context = nullptr; }
 }
 
-void DisplayNodeProperties(resource r){
+// void DisplayNodeProperties(resource r){
 
-    for (const auto& [key, value] : r.properties) {
+//     for (const auto& [key, value] : r.properties) {
 
-        ImGui::Text(key.c_str());
-        ImGui::SameLine();
-        ImGui::Text(value.c_str());
+//         ImGui::Text(key.c_str());
+//         ImGui::SameLine();
+//         ImGui::Text(value.c_str());
 
-    }
+//     }
     
-}
+// }
 
 void node_panel::DrawPanel(std::vector<resource>& resources)
 {
@@ -57,7 +57,7 @@ void node_panel::DrawPanel(std::vector<resource>& resources)
             
         ed::BeginNode(nodeA_Id);
         
-        DisplayNodeProperties(r);
+        //DisplayNodeProperties(r);
         
 
         //ImGui::Separator();
