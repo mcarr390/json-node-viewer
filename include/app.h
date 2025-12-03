@@ -17,7 +17,6 @@ class app{
 public:
     app(ImGuiIO* io);
 
-    void CreateResources();
 
     void Init();
     void SetStyle();
@@ -26,13 +25,14 @@ public:
 
 
 private:
+    resource CreateResource();
     void DisplayResourceNodes(ImGuiIO &io);
     void ParseAsArray(ondemand::array& resourcesArray);
     void ParseAsObject(ondemand::object& resourcesArray);
 
     document_panel documentPanel;
     node_panel nodePanel;
-    std::vector<resource> resources;
+    resource m_resource;
     
 
 };

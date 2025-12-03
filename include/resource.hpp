@@ -11,12 +11,18 @@ class resource
 {
 
 public:
-    //resource(std::string key, std::string value);
-    resource(std::string res_name);
-    resource(std::string name, ondemand::object& jsonItem);
-    resource(std::string name, std::vector<std::string> values);
-    resource(std::string name, std::string value);
-    //resource(ondemand::field& field);
+
+enum class DataType {
+    String,
+    Bool,
+    Number,
+    Array,
+    Object
+};
+    resource();
+    resource(std::string res_name, DataType data_type);
+    resource(std::string name, ondemand::object& jsonItem, DataType data_type);
+    resource(std::string name, std::string value, DataType data_type);
     std::string resource_key;
 
     std::vector<std::string> scalar_values;
@@ -24,8 +30,11 @@ public:
 
     bool beingModified = false;
 
+    
+    DataType type;
+
 private:
-    resource ParseAsObject(std::string res_name, simdjson::ondemand::value value);
+    resource CreateResource(std::string res_name, simdjson::ondemand::value value);
     void ParseAsArray(ondemand::array& resourcesArray);
 
 
@@ -35,7 +44,3 @@ private:
 
 };
 
-class sub_resource
-{
-
-};

@@ -8,7 +8,7 @@ class document_panel
 public:
     document_panel();
 
-    void DrawPanel(std::vector<resource>& resources);
+    void DrawPanel(resource& resources);
 
     void StartModifying(size_t i, int x);
 

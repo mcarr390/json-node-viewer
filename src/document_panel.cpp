@@ -15,65 +15,79 @@ document_panel::document_panel()
     memset(editBuffer, 0, sizeof(editBuffer));
 }
 
-void document_panel::DrawPanel(std::vector<resource>& resources)
+void document_panel::DrawPanel(resource& resource)
 {
     ImGui::Begin("Document");
 
 
-    // for (size_t i = 0; i < resources.size(); i++)
-    // {
+    //for (size_t i = 0; i < resources.size(); i++)
+    //{
     
-    //     ImGui::TextColored(darkBlue, "{");
+        ImGui::TextColored(darkBlue, "{");
         
-    //     auto& resource = resources[i];
+        //auto& resource = resources[i];
 
-    //     for (int x = 0; x < resources[i].properties.size(); x++)
-    //     {
-    //         bool propertyIsBeingModified = renameIndexR == i && renameIndexP == x;
-    //         bool propertyNotBeingModified = renameIndexR != i || renameIndexP != x;
+        for (int x = 0; x < resource.resources.size(); x++)
+        {
+            //bool propertyIsBeingModified = renameIndexR == i && renameIndexP == x;
+            //bool propertyNotBeingModified = renameIndexR != i || renameIndexP != x;
 
-    //         auto& property = resources[i].properties[x];
+            auto& property = resource.resources[x];
 
-    //         auto key = property.first.c_str();
+            auto key = property.resource_key.c_str();
 
-    //         auto value = property.second.c_str();
+            DrawPropertyKey(key);
+            // draw as object
+            if(property.scalar_values.size() == 0)
+            {
+                for(const auto& v : property.scalar_values)
+                {
+                    DrawPropertyValue(v.c_str());
+                }
+            }
+            // draw as array
+            else
+            {
 
-    //         if(propertyNotBeingModified)
-    //         {
-    //             DrawPropertyKey(key);
-    //             DrawPropertyValue(value);
+            }
+            // auto value = property.second.c_str();
 
-    //             if(ImGui::IsItemClicked())
-    //             {
-    //                 StartModifying(i, x);
-    //             }
-    //         }
-    //         if (propertyIsBeingModified)
-    //         {
-    //             DrawPropertyKey(key);
+            // if(propertyNotBeingModified)
+            // {
+            //     DrawPropertyKey(key);
+            //     DrawPropertyValue(value);
+
+            //     if(ImGui::IsItemClicked())
+            //     {
+            //         StartModifying(i, x);
+            //     }
+            // }
+            // if (propertyIsBeingModified)
+            // {
+            //     DrawPropertyKey(key);
                 
-    //             if (ImGui::InputText("##edit", editBuffer, IM_ARRAYSIZE(editBuffer),
-    //                          ImGuiInputTextFlags_EnterReturnsTrue))
-    //             {
-    //                 resources[i].properties[x].second = editBuffer;
+            //     if (ImGui::InputText("##edit", editBuffer, IM_ARRAYSIZE(editBuffer),
+            //                  ImGuiInputTextFlags_EnterReturnsTrue))
+            //     {
+            //         resources[i].properties[x].second = editBuffer;
 
-    //                 StopModifying();
+            //         StopModifying();
 
-    //                 // reset editBuffer
-    //                 memset(editBuffer, 0, sizeof(editBuffer));
-    //             }
+            //         // reset editBuffer
+            //         memset(editBuffer, 0, sizeof(editBuffer));
+            //     }
 
 
-    //             if(!ImGui::IsItemActive())
-    //             {
-    //                 //StopModifying();
-    //             }
+            //     if(!ImGui::IsItemActive())
+            //     {
+            //         //StopModifying();
+            //     }
                 
-    //         }
+            // }
             
-    //     }
-    //     ImGui::TextColored(darkBlue, "},");
-    // }
+        }
+        ImGui::TextColored(darkBlue, "},");
+    //}
 
 
     ImGui::End();
